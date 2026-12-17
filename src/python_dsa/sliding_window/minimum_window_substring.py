@@ -12,6 +12,8 @@ def minimum_window_substring(text: str, required: str) -> str:
     left = best_start = 0
     best_length = len(text) + 1
     for right, char in enumerate(text):
+        if char not in needed:
+            continue
         if needed[char] > 0:
             missing -= 1
         needed[char] -= 1
@@ -20,9 +22,10 @@ def minimum_window_substring(text: str, required: str) -> str:
             if length < best_length:
                 best_start, best_length = left, length
             departing = text[left]
-            needed[departing] += 1
-            if needed[departing] > 0:
-                missing += 1
+            if departing in needed:
+                needed[departing] += 1
+                if needed[departing] > 0:
+                    missing += 1
             left += 1
     if best_length > len(text):
         return ""
