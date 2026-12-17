@@ -39,3 +39,17 @@ def test_matches_brute_force():
                 ]
                 expected = min(candidates, key=len, default="")
                 assert minimum_window_substring(text, required) == expected
+
+
+def test_unrelated_alphabet_does_not_expand_the_deficit_counter():
+    import tracemalloc
+
+    unrelated = "".join(chr(index) for index in range(0x10000, 0x13000))
+    text = unrelated + "aab"
+    tracemalloc.start()
+    try:
+        assert minimum_window_substring(text, "aab") == "aab"
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert peak < 256 * 1024

@@ -18,7 +18,7 @@ Keep a deficit counter and a total number of missing occurrences. Expand right u
 
 ## Complexity
 
-**Time:** O(n + m) expected, including the final slice. **Auxiliary space:** O(u) for code points encountered in either string; **output space:** O(n) worst case.
+**Time:** O(n + m) expected, including the final slice. **Auxiliary space:** O(u) for distinct code points in `required`; **output space:** O(n) worst case.
 
 Complexities count arithmetic and hash operations as constant time; Python's
 arbitrary-size integer costs can grow with operand size. Input is not modified

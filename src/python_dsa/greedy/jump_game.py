@@ -14,4 +14,4 @@ def jump_game(jumps: list[int]) -> bool:
         farthest = max(farthest, index + jump)
         if farthest >= len(jumps) - 1:
             return True
-    return False
+    raise AssertionError("Reaching the final position must satisfy the target")
